@@ -504,10 +504,6 @@ If you are an AI coding agent building this project from this README, follow the
 
 ---
 
-## License
-
-MIT (or your preferred license).
-
 ## Acknowledgments
 
 Built with `sentence-transformers`, ChromaDB, `rank_bm25`, RAGAS, FastAPI, and Streamlit. Source documents are publicly available from the Reserve Bank of India.
