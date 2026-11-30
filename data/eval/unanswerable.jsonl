@@ -1,0 +1,5 @@
+{"id": "unans_nd_001", "question": "What is the repo rate today set by the RBI?", "kind": "near_domain"}
+{"id": "unans_nd_002", "question": "What are the SEBI insider trading rules for listed companies?", "kind": "near_domain"}
+{"id": "unans_nd_003", "question": "What are the KYC requirements for NBFC customers under RBI guidelines?", "kind": "near_domain"}
+{"id": "unans_ood_001", "question": "What is the capital of France?", "kind": "out_of_domain"}
+{"id": "unans_ood_002", "question": "What is the recipe for baking sourdough bread?", "kind": "out_of_domain"}
