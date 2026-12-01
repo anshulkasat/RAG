@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-01T20:49:28.729236+00:00",
+  "git_commit": "0c364ef4c3b3ea0e968fa5db4f8e3d06c56bdb1d",
+  "provider": "gemini",
+  "model_requested": "gemini-3.5-flash",
+  "reasoning_effort": "low",
+  "base_url": "https://api.groq.com/openai/v1",
+  "model_returned": "openai/gpt-oss-20b",
+  "model_returned_at": "2026-12-01T19:56:57.658427+00:00",
+  "files": {
+    "data/eval/questions.jsonl": "31bd75e9c0099f2749fec0aa0aaf1e121c2ab84c46acb084dfb846c6f52a10eb",
+    "data/processed/chunks.jsonl": "18b7cdfc6c864bb7b2195b7bebbe23d23ae699f72f00ccac34202a8f4029a022",
+    "configs/default.yaml": "0ea6b8cda028b089700a91c7f5a06de93f206f6a9d3c22699ba3285b2736bac3"
+  }
+}
