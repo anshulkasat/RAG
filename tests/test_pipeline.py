@@ -206,17 +206,20 @@ def test_groq_provider_selection_and_no_key_leak(tmp_path, monkeypatch):
 
 def test_no_api_key_in_tracked_or_generated_files():
     import os
+    import re
     import subprocess
     from pathlib import Path
     from regrag.config import get_config
 
     cfg = get_config()
     secrets = [s for s in (cfg.groq_api_key, os.getenv("GROQ_API_KEY")) if s]
-    assert secrets, "GROQ_API_KEY must be set in environment or .env"
     tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
     generated = [str(p) for p in Path("results").glob("*") if p.is_file()]
+    pat = re.compile(r"(gsk_[0-9A-Za-z_-]{10,}|AIza[0-9A-Za-z_-]{10,}|AQ\.[0-9A-Za-z_-]{10,})")
     for fpath in tracked + generated:
         text = Path(fpath).read_text(encoding="utf-8", errors="ignore")
+        for m in pat.finditer(text):
+            assert m.group(0) == "gsk_secret_test_key_123", f"API key pattern leaked in {fpath}"
         for sec in secrets:
             assert sec not in text, f"API key leaked in {fpath}"
 

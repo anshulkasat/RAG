@@ -1,0 +1,346 @@
+{
+  "groq::openai/gpt-oss-20b::unans_nd_003::hybrid_rerank": {
+    "question_id": "unans_nd_003",
+    "mode": "hybrid_rerank",
+    "top1_chunk": "test_file_annex_p0126_00",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_005::hybrid_rerank": {
+    "question_id": "unans_nd_005",
+    "mode": "hybrid_rerank",
+    "top1_chunk": "test_file_cl0004_00",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::hybrid_rerank": {
+    "question_id": "unans_nd_006",
+    "mode": "hybrid_rerank",
+    "top1_chunk": "test_file_cl0004_01",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_018::hybrid_rerank": {
+    "question_id": "unans_nd_018",
+    "mode": "hybrid_rerank",
+    "top1_chunk": "test_file_cl0162_00",
+    "label": "SUBSTANTIVE [FLAG]",
+    "answer": "The RBI Master Direction \u2013 Asset Liability Management (Commercial Banks) Directions, 2025 specifies that **stable deposits are insured to the extent covered by the Deposit Insurance and Credit Guarantee Corporation (DICGC)**. A deposit is considered stable when the bank can demonstrate that the depositor has a relationship with the bank that makes withdrawal highly unlikely during a liquidity stress event, such as holding multiple deposits, using other bank services (e.g., safety deposit locker, demat account, loan account), or maintaining a revolving credit facility (excluding credit cards) [1]."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_005::vector": {
+    "question_id": "unans_nd_005",
+    "mode": "vector",
+    "top1_chunk": "test_file_cl0004_00",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::vector": {
+    "question_id": "unans_nd_006",
+    "mode": "vector",
+    "top1_chunk": "test_file_cl0281_00",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::bm25": {
+    "question_id": "unans_nd_006",
+    "mode": "bm25",
+    "top1_chunk": "test_file_cl0004_01",
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_003::hybrid_rerank::run1": {
+    "question_id": "unans_nd_003",
+    "mode": "hybrid_rerank",
+    "run": 1,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_003::hybrid_rerank::run2": {
+    "question_id": "unans_nd_003",
+    "mode": "hybrid_rerank",
+    "run": 2,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_003::hybrid_rerank::run3": {
+    "question_id": "unans_nd_003",
+    "mode": "hybrid_rerank",
+    "run": 3,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_005::hybrid_rerank::run1": {
+    "question_id": "unans_nd_005",
+    "mode": "hybrid_rerank",
+    "run": 1,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_005::hybrid_rerank::run2": {
+    "question_id": "unans_nd_005",
+    "mode": "hybrid_rerank",
+    "run": 2,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_005::hybrid_rerank::run3": {
+    "question_id": "unans_nd_005",
+    "mode": "hybrid_rerank",
+    "run": 3,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::hybrid_rerank::run1": {
+    "question_id": "unans_nd_006",
+    "mode": "hybrid_rerank",
+    "run": 1,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::hybrid_rerank::run2": {
+    "question_id": "unans_nd_006",
+    "mode": "hybrid_rerank",
+    "run": 2,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_006::hybrid_rerank::run3": {
+    "question_id": "unans_nd_006",
+    "mode": "hybrid_rerank",
+    "run": 3,
+    "label": "FALLBACK",
+    "answer": "I do not have enough information in the provided context to answer this question."
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_018::hybrid_rerank::run1": {
+    "question_id": "unans_nd_018",
+    "mode": "hybrid_rerank",
+    "run": 1,
+    "label": "SUBSTANTIVE",
+    "answer": "Regulatory requirements for banks to provide deposit insurance through the Deposit Insurance and Credit Guarantee Corporation (DICGC) are set out in the RBI Master Direction \u2013 Asset Liability Management (Commercial Banks) Directions, 2025.  The direction specifies that:\n\n* \u201cStable deposits\u201d are defined as insured deposits to the extent covered by the DICGC in transactional accounts or relationship\u2011based accounts.  \n* A deposit is considered \u201cstable\u201d when the bank can demonstrate that the depositor\u2019s withdrawal of the deposit is highly unlikely during a liquidity stress event, based on evidence of a relationship such as holding multiple deposits, using other bank services (e.g., safety deposit locker, demat account, loan account), or maintaining a revolving credit facility (excluding credit cards).  \n* An account is \u201ctransactional\u201d if the depositor\u2019s salary or pension is automatically deposited into the account, or if bill payments are regularly withdrawn from the account by a registered mandate for ECS/NACH, utilities payments, loan repayments, etc.  \n\nThese provisions require banks to classify and treat such deposits as insured by the DICGC, thereby ensuring that they are covered under the deposit insurance scheme.  \n\n[1]"
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_018::hybrid_rerank::run2": {
+    "question_id": "unans_nd_018",
+    "mode": "hybrid_rerank",
+    "run": 2,
+    "label": "SUBSTANTIVE",
+    "answer": "The RBI Master Direction \u2013 Asset Liability Management (Commercial Banks) Directions, 2025 specifies that **stable deposits are insured to the extent covered by the Deposit Insurance and Credit Guarantee Corporation (DICGC)**. A deposit is considered stable when the bank can demonstrate that the depositor has a relationship with the bank that makes withdrawal highly unlikely during a liquidity stress event, such as holding multiple deposits, using other bank services (e.g., safety deposit locker, demat account, loan account), or maintaining a revolving credit facility (excluding credit cards). In such cases, the deposit is treated as a stable deposit and is insured by the DICGC to the extent of the coverage provided by the corporation. [1]"
+  },
+  "groq::openai/gpt-oss-20b::unans_nd_018::hybrid_rerank::run3": {
+    "question_id": "unans_nd_018",
+    "mode": "hybrid_rerank",
+    "run": 3,
+    "label": "SUBSTANTIVE",
+    "answer": "Regulatory requirements for banks to provide deposit insurance through the Deposit Insurance and Credit Guarantee Corporation (DICGC) are:\n\n1. **Classification of Deposits** \u2013 Deposits that are insured by the DICGC must be classified as *stable deposits*. These are deposits held in transactional accounts or relationship\u2011based accounts that meet the criteria for a stable deposit.  \n   *Stable deposits are defined as insured deposits to the extent covered by the DICGC in transactional accounts or relationship\u2011based accounts.* [1]\n\n2. **Relationship Criteria** \u2013 To qualify as a stable deposit, the bank must demonstrate that the depositor has a \u201crelationship\u201d with the bank that makes withdrawal highly unlikely during a liquidity stress event. The relationship is established when the depositor:  \n   * (i) holds a deposit in addition to another term or recurring deposit;  \n   * (ii) avails another service or product provided by the bank such as a safety deposit locker, demat account or loan account;  \n   * (iii) maintains a revolving credit facility with an outstanding balance (excluding credit cards).  \n   The bank must show to the satisfaction of the Reserve Bank that this relationship would make withdrawal highly unlikely during a liquidity stress event. [1]\n\n3. **Transactional Account Criteria** \u2013 An account is considered *transactional* if:  \n   * (i) the depositor\u2019s salary or pension is automatically deposited into the account, or  \n   * (ii) bill payments are regularly withdrawn from the account by way of a registered mandate for ECS/NACH/utilities payments/loan repayments, etc.  \n   These criteria help determine whether a deposit falls under the DICGC\u2011insured category. [1]\n\nThese provisions outline how banks must classify and demonstrate the insured nature of deposits under the DICGC framework."
+  },
+  "groq::openai/gpt-oss-20b::q001::hybrid_rerank::val": {
+    "question_id": "q001",
+    "mode": "hybrid_rerank",
+    "answer": "The Board must take a proactive, oversight\u2011oriented role to bring uniformity across the bank\u2019s departments:\n\n* **Set and approve the overall liquidity\u2011risk strategy, policies and limits** so that every unit follows the same framework.  \n  [1] [2] [3]\n\n* **Ensure that the liquidity\u2011risk tolerance is clearly understood at all levels of management** and that each department aligns its practices with that tolerance.  \n  [2] [3]\n\n* **Establish executive\u2011level authority and responsibility** for liquidity risk, thereby giving senior management the mandate to enforce consistent practices and to report regularly to the Board.  \n  [2] [3]\n\n* **Approve and periodically review internal prudential limits** (e.g., liquidity stock ratios, cumulative mismatches, earnings at risk) and the Contingent Funding Plan, ensuring that all departments operate within the same boundaries.  \n  [2] [3]\n\n* **Conduct annual reviews of the strategy, policies and practices** to confirm that the bank\u2019s liquidity risk management remains coherent and effective across all business lines.  \n  [1] [2] [3]"
+  },
+  "groq::openai/gpt-oss-20b::q002::hybrid_rerank::val": {
+    "question_id": "q002",
+    "mode": "hybrid_rerank",
+    "answer": "The situation indicates a weakness in the bank\u2019s **contingency funding planning and overall funding strategy**.  \n- The bank lacks a formal contingency funding plan (CFP) that would outline how to raise funds in emergency situations and specify escalation procedures. [4]  \n- It also shows that the bank\u2019s funding strategy does not provide sufficient diversification or a clear method to mobilise liquidity under stressed conditions, which is a core requirement for managing intraday liquidity risk. [1]"
+  },
+  "groq::openai/gpt-oss-20b::q005::hybrid_rerank::val": {
+    "question_id": "q005",
+    "mode": "hybrid_rerank",
+    "answer": "Financing long\u2011term assets with funding that can vanish in a few months creates a **liquidity mismatch** that can lead to a future liquidity deficit. The bank would have to track the cash\u2011flow mismatch in its structural liquidity statement and may face a shortfall when the short\u2011term funding disappears while the long\u2011term assets remain illiquid. This is a structural liquidity problem because it arises from the timing difference between the maturity of the assets and the availability of the funding that supports them.  \n\n[1] [3]"
+  },
+  "groq::openai/gpt-oss-20b::q010::hybrid_rerank::val": {
+    "question_id": "q010",
+    "mode": "hybrid_rerank",
+    "answer": "The four monitoring tools that are applicable to all reporting banks for identifying and monitoring intraday liquidity risk are:\n\n1. Daily maximum intraday liquidity usage  \n2. Available intraday liquidity at the start of the business day  \n3. Total payments  \n4. Time\u2011specific obligations  \n\n[1]"
+  },
+  "groq::openai/gpt-oss-20b::q015::hybrid_rerank::val": {
+    "question_id": "q015",
+    "mode": "hybrid_rerank",
+    "answer": "The maximum permitted cumulative negative mismatches, expressed as a percentage of cumulative cash outflows, are:\n\n- Next day: **5\u202f%**  \n- 2\u20137 days: **10\u202f%**  \n- 8\u201314 days: **15\u202f%**  \n- 15\u201330 days: **20\u202f%**  \n\n[5]"
+  },
+  "groq::openai/gpt-oss-20b::q016::hybrid_rerank::val": {
+    "question_id": "q016",
+    "mode": "hybrid_rerank",
+    "answer": "The minimum Liquidity Coverage Ratio (LCR) a bank must maintain on an ongoing basis is **100\u202f%**.  \nThe net cash outflows used in the LCR calculation are those expected over the **next 30 calendar days**.  \n\n[1] [1]"
+  },
+  "groq::openai/gpt-oss-20b::q017::hybrid_rerank::val": {
+    "question_id": "q017",
+    "mode": "hybrid_rerank",
+    "answer": "The stock of High\u2011Quality Liquid Assets (HQLA) may contain:\n\n* **Level\u202f2 assets** \u2013 no more than **40\u202f%** of the overall HQLA stock after haircuts have been applied. [3]  \n* **Level\u202f2B assets** \u2013 no more than **15\u202f%** of the total HQLA stock after haircuts have been applied. [1]  \n\nFor Level\u202f2B assets, a **minimum haircut of 50\u202f%** is applied to their current market value. [1]"
+  },
+  "groq::openai/gpt-oss-20b::q024::hybrid_rerank::val": {
+    "question_id": "q024",
+    "mode": "hybrid_rerank",
+    "answer": "The BLR\u20113 statement requires a bank to report the following details for each available unencumbered asset that can be used as collateral in secondary markets or is eligible for central\u2011bank standing facilities:\n\n1. **Amount (value)** of the asset (in rupees, in crores) \u2013 the book or market value if marked to market.  \n2. **Type of asset** (e.g., securities, loans, etc.).  \n3. **Location** of the asset (e.g., specific branch, market, or jurisdiction).  \n4. **Estimated haircut** required by the secondary market (in rupees, in crores).  \n5. **Expected monetised value** of the collateral (in rupees, in crores).  \n\nFor assets that are marked as \u201cavailable unencumbered assets that are marketable as collateral in secondary markets and/or eligible for central bank standing facilities by significant currency,\u201d the same set of details\u2014type, value, location, estimated haircut, and expected monetised value\u2014must be reported.  \n\nThese requirements are specified in the BLR\u20113 format as described in the RBI Master Direction \u2013 Asset Liability Management (Commercial Banks) Directions, 2025.  \n\n[1]"
+  },
+  "groq::openai/gpt-oss-20b::q027::hybrid_rerank::val": {
+    "question_id": "q027",
+    "mode": "hybrid_rerank",
+    "answer": "The Board\u2019s duties are designed to create a coherent, top\u2011level framework that permeates every level of the bank and ensures that liquidity risk is managed consistently and transparently.\n\n1. **Understanding the liquidity risk profile** \u2013 The Board must have a clear, comprehensive view of the bank\u2019s liquidity risk, including that of all branches, subsidiaries and associates, both domestic and overseas. This understanding is maintained through regular review of information and is the basis for all subsequent decisions. [1] 7 [2] 22\n\n2. **Ensuring risk tolerance is understood across management** \u2013 The Board sets an explicit liquidity risk tolerance and must make sure that this tolerance is communicated and understood at all levels of management. By embedding the tolerance into policies, procedures and the Contingent Funding Plan (CFP), the Board guarantees that every manager operates within the same risk limits. [1] 8 [1] 11 [2] 22\n\n3. **Establishing executive\u2011level responsibility** \u2013 The Board creates a clear chain of authority for liquidity risk management. It appoints executive\u2011level lines of responsibility (e.g., the ALCO, the Risk Management Committee, and the Liquidity Risk Management function) and enforces management\u2019s duties to identify, measure, monitor and control liquidity risk. This structure ensures that decisions are taken at the appropriate level and that accountability is maintained. [1] 9 [2] 23 [4] 26\n\nTogether, these elements form a governance loop: the Board\u2019s understanding of risk informs the risk tolerance; the tolerance is communicated throughout the organization; and executive\u2011level structures enforce the policies and monitor compliance. This integrated approach supports robust liquidity risk governance by aligning strategy, oversight, and operational execution."
+  },
+  "groq::openai/gpt-oss-20b::q031::hybrid_rerank::val": {
+    "question_id": "q031",
+    "mode": "hybrid_rerank",
+    "answer": "A bank that is heavily exposed to a small number of large depositors should have the following risk\u2011management measures in place:\n\n1. **A robust liquidity risk management policy** that spells out liquidity risk tolerance, funding strategies, prudential limits, and a system for measuring, assessing, reporting and reviewing liquidity, including for individual currencies and legal entities.  \n   [1]  \n\n2. **A sound process for identifying, measuring, monitoring and mitigating liquidity risk**, with a framework for projecting cash flows from assets, liabilities and off\u2011balance\u2011sheet items over appropriate time horizons.  \n   [2]  \n\n3. **Active monitoring and control of liquidity risk exposures and funding needs** within and across legal entities, business lines and currencies, taking into account legal, regulatory and operational limitations to the transferability of liquidity.  \n   [2]  \n\n4. **A diversified funding strategy** that provides effective diversification in the sources and tenor of funding, maintains an ongoing presence in chosen funding markets, and regularly gauges the bank\u2019s capacity to raise funds quickly from each source.  \n   [2]  \n\n5. **Regular stress testing** for a variety of short\u2011term and protracted institution\u2011specific and market\u2011wide scenarios to identify potential liquidity strain and to ensure that current exposures remain within the bank\u2019s liquidity risk tolerance. Stress\u2011test outcomes should be used to adjust liquidity risk management strategies, policies and positions, and to develop effective contingency plans.  \n   [2] [4]  \n\n6. **A formal contingency funding plan (CFP)** that clearly sets out strategies for addressing liquidity shortfalls in emergency situations, including clear lines of responsibility, invocation and escalation procedures, and that is regularly tested and updated.  \n   [2] [4]  \n\n7. **Strong governance and management oversight** of liquidity risk, with senior management continuously reviewing liquidity developments and reporting to the board, which must review and approve the strategy, policies and practices at least annually.  \n   [1] [3]  \n\n8. **Early warning indicators and event triggers** to monitor potential liquidity stress events, such as negative publicity, widening credit spreads or concerns over funding of off\u2011balance\u2011sheet items.  \n   [4]  \n\n9. **A cushion of unencumbered, high\u2011quality liquid assets** to be held as insurance against a range of liquidity stress scenarios.  \n   [4]  \n\nThese measures collectively help the bank manage the risk of large deposit withdrawals during a period of stress."
+  },
+  "groq::openai/gpt-oss-20b::q003::hybrid_rerank": {
+    "question_id": "q003",
+    "mode": "hybrid_rerank",
+    "answer": "The fact that the bank can remain financially sound at the end of each day but still fails to settle payments on time during the day shows that it is experiencing a **separate intraday liquidity risk**.  \n- Intraday liquidity risk is defined as the risk that a bank fails to manage its intraday liquidity effectively, leaving it unable to meet payment obligations at the expected time and thereby affecting its own liquidity position and that of other parties. [1]  \n- The RBI directions state that intraday liquidity risk is a distinct component of overall liquidity risk management and must be actively managed to meet payment and settlement obligations on a timely basis under both normal and stressed conditions. [2]  \n- Principle\u202f8 of the Basel Principles for Liquidity Risk Management explicitly requires banks to actively manage intraday liquidity positions and risks to ensure timely payment and settlement. [4]",
+    "prompt_tokens": 2680,
+    "completion_tokens": 561
+  },
+  "groq::openai/gpt-oss-20b::q004::hybrid_rerank": {
+    "question_id": "q004",
+    "mode": "hybrid_rerank",
+    "answer": "If the securities that the bank holds cannot be sold quickly without incurring large losses, they do not provide a readily available source of intraday liquidity. During a market crisis the value of those securities may fall, and the bank would be unable to convert them into cash fast enough to meet its payment and settlement obligations. This limits the bank\u2019s ability to meet short\u2011term liquidity requirements and could trigger liquidity stress scenarios. The RBI directions require banks to maintain a cushion of unencumbered, high\u2011quality liquid assets and to manage intraday liquidity positions actively, so a lack of liquid securities would impair the bank\u2019s compliance with those requirements.  \n\n[4] [5] [3] [2]",
+    "prompt_tokens": 2848,
+    "completion_tokens": 507
+  },
+  "groq::openai/gpt-oss-20b::q006::hybrid_rerank": {
+    "question_id": "q006",
+    "mode": "hybrid_rerank",
+    "answer": "Examining only a bank\u2019s current earnings (i.e., its Net Interest Income) can give an incomplete picture of interest\u2011rate risk because earnings capture only the *earnings\u2011perspective* impact of rate changes.  The *economic\u2011value perspective*\u2014which looks at how rate movements affect the market value of the bank\u2019s equity (MVE)\u2014is not reflected in earnings alone.  Thus, a bank may appear to have stable earnings while its assets and liabilities are still sensitive to interest\u2011rate changes that could materially erode its equity value.  \n\n- The RBI directions define IRR from the earnings perspective as the impact on NII and from the economic\u2011value perspective as the impact on MVE, and require banks to measure both [1].  \n- The Traditional Gap Analysis (TGA) measures earnings at risk (EaR) over a one\u2011year horizon, focusing on NII changes [3].  \n- The Duration Gap Approach (DGA) measures the change in MVE (\u0394E) due to interest\u2011rate shocks, capturing the economic\u2011value impact that earnings alone would miss [4].",
+    "prompt_tokens": 2690,
+    "completion_tokens": 385
+  },
+  "groq::openai/gpt-oss-20b::q007::hybrid_rerank": {
+    "question_id": "q007",
+    "mode": "hybrid_rerank",
+    "answer": "Relying on liquidity reports that are several days old can expose the bank to unexpected liquidity problems because:\n\n* The reports may no longer reflect recent changes in market conditions, funding availability or early\u2011warning signals that could affect the bank\u2019s liquidity position. The MIS framework requires that liquidity risk reports include early warning indicators and other key information that enable management to assess sensitivity to changes in market conditions [5] [5] [5].\n* Liquidity risk management policies mandate that banks actively monitor and manage intraday liquidity positions and conduct regular stress tests to anticipate how stress scenarios would impact available liquidity at the start of the business day. Out\u2011of\u2011date data would fail to capture the latest intraday liquidity profile and could lead to inadequate contingency planning [4] [4] [4].\n* The RBI directions specify a monthly reporting frequency for certain liquidity information, implying that more frequent updates are needed for timely decision\u2011making. Reports that are several days old therefore do not meet the required timeliness and may mask emerging liquidity gaps [1] [1].\n\nBecause liquidity can change rapidly, outdated reports can give a false sense of security and prevent the bank from taking timely corrective actions, thereby increasing the risk of unexpected liquidity shortfalls.",
+    "prompt_tokens": 2294,
+    "completion_tokens": 1011
+  },
+  "groq::openai/gpt-oss-20b::q008::hybrid_rerank": {
+    "question_id": "q008",
+    "mode": "hybrid_rerank",
+    "answer": "Possible intraday liquidity stress scenarios that a bank should consider are:\n\n1. **Stress on a direct participant** \u2013 a bank suffers or is perceived to be suffering from a stress event, leading to counterparty deferral of payments or withdrawal of intraday credit lines, and requiring the bank to fund more of its payments from its own intraday liquidity sources. [1]  \n2. **Stress on a counter\u2011party** \u2013 a major counterparty suffers an intraday stress event that prevents it from making payments, causing direct participants and banks using correspondent services to lose access to incoming payments and reducing available intraday liquidity. [1]  \n3. **Stress on a customer bank of a correspondent bank** \u2013 a customer bank of a correspondent bank suffers a stress event, potentially forcing the bank to prefund its payments or collateralise its intraday credit lines, while other banks may defer payments to the customer bank, further eroding intraday liquidity. [1]  \n4. **Market\u2011wide credit or liquidity stress** \u2013 adverse implications for the value of liquid assets a bank holds, a widespread fall in market value or credit rating of unencumbered liquid assets, and constraints on raising intraday liquidity from the market or from correspondent banks. [1]",
+    "prompt_tokens": 2693,
+    "completion_tokens": 377
+  },
+  "groq::openai/gpt-oss-20b::q009::hybrid_rerank": {
+    "question_id": "q009",
+    "mode": "hybrid_rerank",
+    "answer": "The RSF factor that applies to cash, securities or other assets posted as initial margin for derivative contracts is **85\u202f%** [1].",
+    "prompt_tokens": 2365,
+    "completion_tokens": 548
+  },
+  "groq::openai/gpt-oss-20b::q011::hybrid_rerank": {
+    "question_id": "q011",
+    "mode": "hybrid_rerank",
+    "answer": "An asset is considered **unencumbered** when it is free of any legal, regulatory, contractual, or other restrictions that would limit the bank\u2019s ability to liquidate, sell, transfer, or assign that asset. [1]",
+    "prompt_tokens": 2350,
+    "completion_tokens": 294
+  },
+  "groq::openai/gpt-oss-20b::q012::hybrid_rerank": {
+    "question_id": "q012",
+    "mode": "hybrid_rerank",
+    "answer": "Time\u2011specific obligations are those that must be settled at a specific intraday deadline or that are critical to a bank\u2019s business or reputation. They may include:  \n\n* obligations with a time\u2011specific intraday deadline,  \n* obligations required to settle positions in other payment and settlement systems,  \n* obligations related to market activities, and  \n* other critical obligations such as those in ancillary systems, Continuous Linked Settlement (CLS) pay\u2011ins, or return of overnight loans.  \n\n[3]",
+    "prompt_tokens": 2650,
+    "completion_tokens": 500
+  },
+  "groq::openai/gpt-oss-20b::q013::hybrid_rerank": {
+    "question_id": "q013",
+    "mode": "hybrid_rerank",
+    "answer": "The Liquidity Return that a bank must report is divided into five parts:\n\n1. Domestic currency for Indian operations  \n2. Foreign currency for Indian operations  \n3. Combined Indian operations (domestic\u202f+\u202fforeign)  \n4. Overseas branch operations  \n5. Consolidated bank operations  \n\n[1]",
+    "prompt_tokens": 2416,
+    "completion_tokens": 208
+  },
+  "groq::openai/gpt-oss-20b::q014::hybrid_rerank": {
+    "question_id": "q014",
+    "mode": "hybrid_rerank",
+    "answer": "The \u201cAvailable Unencumbered Assets\u201d metric captures the **quantity and key characteristics of a bank\u2019s assets that are not pledged or otherwise restricted** and can be used as collateral for secured borrowing in secondary markets or for borrowing from the RBI/central banks. Specifically, it records the amount, type, location, estimated haircut required by the secondary market, and the expected monetised value of those assets. [1] [2] [3]",
+    "prompt_tokens": 2342,
+    "completion_tokens": 340
+  },
+  "groq::openai/gpt-oss-20b::q018::hybrid_rerank": {
+    "question_id": "q018",
+    "mode": "hybrid_rerank",
+    "answer": "The following asset categories are assigned a 50\u202f% RSF factor under the NSFR framework:\n\n1. **Unencumbered Level\u202f2B assets** \u2013 assets that qualify as Level\u202f2B under the LCR definition and are not encumbered. [2]  \n2. **HQLA that are encumbered for 6\u202fmonths to less than 1\u202fyear** \u2013 high\u2011quality liquid assets whose encumbrance period falls in this range. [2]  \n3. **Loans to financial institutions and central banks with residual maturity of 6\u202fmonths to less than 1\u202fyear** \u2013 such loans are treated at 50\u202f% RSF. [2]  \n4. **Deposits held at other financial institutions for operational purposes** \u2013 these deposits receive a 50\u202f% RSF factor. [2]  \n5. **All other non\u2011HQLA assets with residual maturity less than 1\u202fyear** \u2013 this includes loans to non\u2011financial corporate clients, loans to retail customers, SBCs, and loans to sovereigns, PSEs and NDBs (EXIM Bank, NABARD, NaBFID, NHB, and SIDBI). [2]  \n6. **Any asset that is encumbered for 6\u202fmonths to less than 1\u202fyear and would, if unencumbered, receive an RSF factor of 50\u202f% or less** \u2013 such encumbered assets are assigned a 50\u202f% RSF factor. [1]",
+    "prompt_tokens": 2762,
+    "completion_tokens": 1910
+  },
+  "groq::openai/gpt-oss-20b::q019::hybrid_rerank": {
+    "question_id": "q019",
+    "mode": "hybrid_rerank",
+    "answer": "The general inter\u2011bank liability (IBL) limit is **200\u202f% of a bank\u2019s Net\u202fWorth** as of March\u202f31 of the previous year. A bank may maintain a higher limit of **up to 300\u202f% of its Net\u202fWorth** if its Capital to Risk\u2011Weighted Assets Ratio (CRAR) is at least 25\u202f% above the minimum CRAR of 9\u202f%\u2014i.e., a CRAR of **11.25\u202f% or more** as of March\u202f31 of the previous year. [1]",
+    "prompt_tokens": 2723,
+    "completion_tokens": 327
+  },
+  "groq::openai/gpt-oss-20b::q020::hybrid_rerank": {
+    "question_id": "q020",
+    "mode": "hybrid_rerank",
+    "answer": "A \u201cBusiness Day\u201d is defined as the opening hours of the Large Value Payment System (LVPS) or of correspondent banking services during which a bank can receive and make payments in a local jurisdiction. [1]",
+    "prompt_tokens": 2922,
+    "completion_tokens": 184
+  },
+  "groq::openai/gpt-oss-20b::q021::hybrid_rerank": {
+    "question_id": "q021",
+    "mode": "hybrid_rerank",
+    "answer": "The risk is **Funding Liquidity Risk** \u2013 the risk that a bank will not be able to meet efficiently the expected and unexpected current and future cash flows and collateral needs without affecting either its daily operations or its financial condition. [1]",
+    "prompt_tokens": 2546,
+    "completion_tokens": 220
+  },
+  "groq::openai/gpt-oss-20b::q022::hybrid_rerank": {
+    "question_id": "q022",
+    "mode": "hybrid_rerank",
+    "answer": "Market Liquidity Risk means the risk that a bank cannot easily offset or eliminate a position at the prevailing market price because of inadequate market depth or market disruption. [1]",
+    "prompt_tokens": 2626,
+    "completion_tokens": 135
+  },
+  "groq::openai/gpt-oss-20b::q023::hybrid_rerank": {
+    "question_id": "q023",
+    "mode": "hybrid_rerank",
+    "answer": "Savings Bank deposits: 10\u202f% may be treated as volatile, and Current (demand) deposits: 15\u202f% may be treated as volatile.  \nThe volatile portion can be slot\u2011ed into the Day\u202f1, 2\u20117\u2011day, and 8\u201114\u2011day time buckets. [1] [1]",
+    "prompt_tokens": 2887,
+    "completion_tokens": 570
+  },
+  "groq::openai/gpt-oss-20b::q025::hybrid_rerank": {
+    "question_id": "q025",
+    "mode": "hybrid_rerank",
+    "answer": "**Daily maximum intraday liquidity usage**  \nThe return requires the bank to report:  \n- The maximum, 2nd maximum, and 3rd maximum daily intraday liquidity usage for the month;  \n- The average daily intraday liquidity usage for the month;  \n- The largest positive net cumulative position and the dates on which that position occurred;  \n- The largest negative net cumulative position and the dates on which that position occurred.  \n[1] [2]\n\n**Available intraday liquidity at the start of the business day**  \nThe return requires the bank to report:  \n- The minimum, 2nd minimum, and 3rd minimum available intraday liquidity at the start of each business day for the month;  \n- The average available intraday liquidity at the start of each business day for the month;  \n- The total value of available intraday liquidity at the start of the day and the dates on which that value occurred;  \n- The constituents of that liquidity (central\u2011bank reserves, collateral pledged at the central bank, collateral pledged at ancillary systems, unencumbered liquid assets, total credit lines available, balances with other banks, and other items).  \n[1] [2]",
+    "prompt_tokens": 2592,
+    "completion_tokens": 1489
+  },
+  "groq::openai/gpt-oss-20b::q026::hybrid_rerank": {
+    "question_id": "q026",
+    "mode": "hybrid_rerank",
+    "answer": "The Interest Rate Sensitivity Statement, once the bank has bucketed its rate\u2011sensitive assets and liabilities, displays:\n\n* **Total rate\u2011sensitive liabilities (RSL)** \u2013 the sum of the amounts in columns\u202f3 to\u202f12 of the table.  \n* **Overall total** \u2013 the sum of columns\u202f13 and\u202f14 (the net position after adding assets and liabilities).  \n\nThese totals are used to compute the **Traditional Gap Analysis (TGA)** and the **Modified Duration Gap (MDG)**, the two gap measures required for the earnings\u2011 and economic\u2011value perspectives.  \n\n[5] [3] [4]",
+    "prompt_tokens": 2733,
+    "completion_tokens": 994
+  },
+  "groq::openai/gpt-oss-20b::q028::hybrid_rerank": {
+    "question_id": "q028",
+    "mode": "hybrid_rerank",
+    "answer": "- Liquidity must be maintained at both the solo and consolidated levels.\u202f[1]  \n- Banks must actively monitor and control liquidity risks at the level of individual legal entities, foreign branches and subsidiaries, and the Group as a whole, aggregating data to develop a group\u2011wide view and identify constraints on intra\u2011group liquidity transfer.\u202f[1]  \n- If a legal entity is subject to a regulatory regime other than RBI oversight, that regime prevails; otherwise the bank must follow bank\u2011like regulatory liquidity standards, and on a consolidated basis must adhere to the regulatory standards applicable to the Group.\u202f[1]  \n- Overseas branches and subsidiaries must manage liquidity in accordance with the host or home country requirements, whichever is more stringent.\u202f[1]  \n- They are expected to be self\u2011sufficient and able to withstand a range of severe but plausible stress\u2011test scenarios within the stress\u2011testing framework.\u202f[1]  \n- In extreme stress, Indian banks\u2019 branches abroad may rely on head\u2011office support, but subsidiaries must remain self\u2011reliant.\u202f[1]  \n- A foreign bank operating in India must also be self\u2011reliant, though it may rely on parent support in extreme stress, taking into account constraints such as transferability and time lag of funds.\u202f[1]",
+    "prompt_tokens": 2640,
+    "completion_tokens": 1755
+  },
+  "groq::openai/gpt-oss-20b::q029::hybrid_rerank": {
+    "question_id": "q029",
+    "mode": "hybrid_rerank",
+    "answer": "A bank should integrate its stress\u2011testing process with its contingency planning in the following way:\n\n1. **Use stress\u2011test outcomes to identify and quantify liquidity vulnerabilities** \u2013 The bank must analyse the results of liquidity stress tests to pinpoint potential strain, assess impacts on cash flows, liquidity position, profitability and solvency, and discuss these findings thoroughly with the Asset\u2011Liability Committee (ALCO).  \n   [1]  \n\n2. **Translate identified vulnerabilities into remedial actions** \u2013 Remedial or mitigating actions should be identified and taken to limit exposures, build a liquidity cushion and adjust the liquidity profile to fit the bank\u2019s risk tolerance.  \n   [1]  \n\n3. **Incorporate stress\u2011test findings into the Contingency Funding Plan (CFP)** \u2013 The CFP must be formulated to respond to severe disruptions, covering a range of scenarios that include both bank\u2011specific and market\u2011wide stress. The plan should be commensurate with the bank\u2019s complexity, risk profile and scope of operations.  \n   [1] [2]  \n\n4. **Detail contingency sources, escalation and lead times in the CFP** \u2013 The CFP should list available or potential contingency funding sources, the amount that can be drawn, clear escalation/prioritisation procedures, and the lead time required to tap each source.  \n   [1] [2]  \n\n5. **Regularly test and update the CFP** \u2013 The CFP must be regularly tested and updated to ensure it remains operationally robust, with clear lines of responsibility and escalation procedures.  \n   [2]  \n\n6. **Maintain documentation and reporting** \u2013 The bank must keep proper documentation of stress\u2011test results and the actions taken. If vulnerabilities are identified, they must be reported to the Board and a plan of action charted immediately; the Department of Supervision (DoS) should be informed if necessary.  \n   [1]  \n\n7. **Integrate stress testing into overall liquidity risk governance** \u2013 Stress testing should be part of the bank\u2019s governance and management framework, serving as a forward\u2011looking risk assessment tool that alerts management to adverse outcomes and facilitates better planning.  \n   [3]  \n\n8. **Use stress\u2011test outcomes to adjust liquidity risk management strategies** \u2013 The results should be used to adjust liquidity risk management strategies, policies, and positions, and to develop effective contingency plans.  \n   [2]  \n\nBy following these steps, a bank can combine its stress\u2011testing process with contingency planning to identify liquidity vulnerabilities and respond effectively to adverse outcomes.",
+    "prompt_tokens": 2739,
+    "completion_tokens": 981
+  },
+  "groq::openai/gpt-oss-20b::q030::hybrid_rerank": {
+    "question_id": "q030",
+    "mode": "hybrid_rerank",
+    "answer": "The bank should evaluate the operational and timing constraints of accessing the collateral at those locations, monitor its collateral positions on an ongoing basis, and ensure that the collateral can be pledged or delivered quickly enough to meet its borrowing and intraday funding needs. It should also consider potential operational or liquidity disruptions that may require additional intraday collateral. [5] [1]",
+    "prompt_tokens": 2843,
+    "completion_tokens": 701
+  },
+  "groq::openai/gpt-oss-20b::q032::hybrid_rerank": {
+    "question_id": "q032",
+    "mode": "hybrid_rerank",
+    "answer": "The bank should assess the intraday liquidity implications of a closure of currency\u2011swap markets **and** the simultaneous stresses in multiple payment systems. In particular, it must evaluate how these events would affect:\n\n* its daily maximum intraday liquidity usage,  \n* the amount of intraday liquidity available at the start of the business day,  \n* total payments, and  \n* time\u2011specific obligations.  \n\nIn other words, the bank should consider the impact on its sources of available intraday liquidity at the start of the day and the broader intraday liquidity profile under these concurrent stresses.  \n\n[1] [3]",
+    "prompt_tokens": 2655,
+    "completion_tokens": 540
+  },
+  "groq::openai/gpt-oss-20b::q033::hybrid_rerank": {
+    "question_id": "q033",
+    "mode": "hybrid_rerank",
+    "answer": "During a liquidity stress event the bank\u2019s liquidity MIS must be able to deliver **timely, forward\u2011looking, and granular information** that is more detailed than what is provided under normal conditions. Specifically, the MIS should:\n\n* Provide **timely and forward\u2011looking information** on the liquidity position of the bank and the group to the Board and ALCO, both under normal and stress situations.  \n* Cover **liquidity positions in all currencies** in which the bank conducts business, at both the subsidiary/branch level (across all countries where the bank is active) and at the aggregate group level.  \n* Capture **all sources of liquidity risk**, including contingent risks and those arising from new activities.  \n* Have the **ability to furnish more granular and time\u2011sensitive information** during stress events.  \n\nThese capabilities ensure that senior management receives the detailed, time\u2011critical data needed to manage liquidity risk effectively during a stress scenario.  \n\n[1] [2]",
+    "prompt_tokens": 2461,
+    "completion_tokens": 658
+  }
+}
