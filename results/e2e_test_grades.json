@@ -1,0 +1,103 @@
+{
+  "graded_by": "author, strict rubric",
+  "counts": {
+    "correct": 19,
+    "partial": 3,
+    "wrong": 1,
+    "total": 23
+  },
+  "questions": {
+    "q003": {
+      "grade": "partial",
+      "reason": "explains intraday liquidity risk, omits that the LCR framework does not cover intraday liquidity needs."
+    },
+    "q004": {
+      "grade": "partial",
+      "reason": "explains the liquidity problem, misses the HQLA requirement and that such securities cannot be relied on for 30-day stressed net outflows."
+    },
+    "q006": {
+      "grade": "correct",
+      "reason": "covers earnings and economic-value perspectives."
+    },
+    "q007": {
+      "grade": "partial",
+      "reason": "identifies stale-report danger, does not clearly state the MIS requirement for timely, forward-looking information under normal and stress conditions; the monthly-reporting argument is not sufficient."
+    },
+    "q008": {
+      "grade": "correct",
+      "reason": "all four scenarios."
+    },
+    "q009": {
+      "grade": "correct",
+      "reason": "85% RSF."
+    },
+    "q011": {
+      "grade": "correct",
+      "reason": "accurate, complete."
+    },
+    "q012": {
+      "grade": "correct",
+      "reason": "gives the intraday settlement deadline concept."
+    },
+    "q013": {
+      "grade": "correct",
+      "reason": "all five parts."
+    },
+    "q014": {
+      "grade": "correct",
+      "reason": "quantity, characteristics, collateral-use purpose."
+    },
+    "q018": {
+      "grade": "correct",
+      "reason": "covers the required categories."
+    },
+    "q019": {
+      "grade": "correct",
+      "reason": "both limits and the CRAR condition."
+    },
+    "q020": {
+      "grade": "correct",
+      "reason": "accurate."
+    },
+    "q021": {
+      "grade": "correct",
+      "reason": "Funding Liquidity Risk and definition."
+    },
+    "q022": {
+      "grade": "correct",
+      "reason": "accurate."
+    },
+    "q023": {
+      "grade": "correct",
+      "reason": "both volatile percentages and all three buckets."
+    },
+    "q025": {
+      "grade": "correct",
+      "reason": "values, rankings, dates, constituents."
+    },
+    "q026": {
+      "grade": "wrong",
+      "reason": "gives Total RSL and a vague \"overall total\", omits Total RSA, Net Gap, Cumulative Gap and Net Gap as % of Total Assets."
+    },
+    "q028": {
+      "grade": "correct",
+      "reason": "solo/consolidated and group transfer."
+    },
+    "q029": {
+      "grade": "correct",
+      "reason": "stress outcomes, remedial actions, ALCO/Board, CFP integration."
+    },
+    "q030": {
+      "grade": "correct",
+      "reason": "collateral access timing."
+    },
+    "q032": {
+      "grade": "correct",
+      "reason": "both concurrent stresses."
+    },
+    "q033": {
+      "grade": "correct",
+      "reason": "MIS capabilities."
+    }
+  }
+}

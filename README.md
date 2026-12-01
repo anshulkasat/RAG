@@ -271,7 +271,7 @@ where `RetrievedChunk` contains `chunk_id`, `text`, `metadata`, `score`, and `ra
 - **Relevance Hit Rule (`src/regrag/evaluation/relevance.py`):**
   A retrieved chunk is relevant to a question if:
   1. **Document ID Match:** `chunk.doc_id == gold.doc_id`.
-  2. **Body Chunks (`chunk_type == "body"` without `gold.annex`):** The chunk's clause span `[clause_start, clause_end]` contains any gold clause (`any(clause_start <= cl <= clause_end for cl in gold.clauses)`).
+  2. **Body Chunks (`chunk_type == "body"` without `gold.annex`):** The chunk's clause span `[clause_start, clause_end]` contains any gold clause (`any(clause_start <= cl <= clause_end for cl in gold.clauses)`) **AND** its physical page range `[page_start, page_end]` overlaps any gold page (`any(page_start <= p <= page_end for p in gold.pages)`).
   3. **Annex Chunks or Annex Gold (`chunk_type == "annex"` or `gold.annex == True`):** The chunk's physical page range `[page_start, page_end]` overlaps any gold page (`any(page_start <= p <= page_end for p in gold.pages)`).
   Gold labels use clause numbers and physical 1-based page numbers (never chunk IDs), ensuring ground truth persists across chunking ablations and re-indexing.
 
@@ -324,31 +324,46 @@ Each run writes a row to `results/ablations.csv` with its full config, so every 
 
 ## 10. Results
 
-> **Status:** Fill this section from `results/benchmark_results.csv` once experiments are complete. Do not publish placeholder numbers.
+### 10.1 Retrieval Benchmark (TEST Split, n=23)
 
-### 10.1 Retrieval Benchmark (E1)
+All metrics below are computed on the `test` split (`n=23` answerable questions) from `results/benchmark_results.csv` and `results/per_question_*.jsonl`, with 95% bootstrap confidence intervals (`1,000` resamples, `seed=42`):
 
-| Strategy | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 | p50 latency |
-|----------|----------|----------|-----------|-----|---------|-------------|
-| Vector-only | TBD | TBD | TBD | TBD | TBD | TBD |
-| BM25-only | TBD | TBD | TBD | TBD | TBD | TBD |
-| Hybrid (RRF) | TBD | TBD | TBD | TBD | TBD | TBD |
-| Hybrid + Reranker | TBD | TBD | TBD | TBD | TBD | TBD |
+| Strategy | Recall@1 (95% CI) | Recall@3 (95% CI) | MRR (95% CI) | nDCG@10 (95% CI) |
+|----------|-------------------|-------------------|--------------|------------------|
+| `vector` | `0.4348` `[0.2174, 0.6522]` | `0.6522` `[0.4783, 0.8261]` | `0.5604` `[0.3913, 0.7271]` | `0.5417` `[0.3975, 0.6799]` |
+| `bm25` | `0.6522` `[0.4348, 0.8261]` | `0.7826` `[0.6087, 0.9130]` | `0.7215` `[0.5476, 0.8685]` | `0.6484` `[0.5009, 0.7810]` |
+| `hybrid` | `0.5652` `[0.3913, 0.7826]` | `0.7826` `[0.6087, 0.9141]` | `0.6630` `[0.4963, 0.8225]` | `0.6101` `[0.4717, 0.7472]` |
+| `hybrid_rerank` | `0.7826` `[0.6087, 0.9130]` | `0.8696` `[0.6957, 1.0000]` | `0.8315` `[0.6793, 0.9565]` | `0.7496` `[0.6092, 0.8705]` |
 
-### 10.2 End-to-End Generation Quality
+**Paired Bootstrap Findings (10,000 resamples, `seed=42`, TEST `n=23`):**
+- `hybrid_rerank` vs `vector`: **statistically significant** gains on Recall@1 (`+0.3478`, 95% CI `[+0.1304, +0.5652]`) and MRR (`+0.2711`, 95% CI `[+0.0936, +0.4493]`); Recall@3 (`+0.2174`, 95% CI `[+0.0000, +0.4348]`) is borderline/not significant.
+- `hybrid_rerank` vs `bm25`: MRR gain (`+0.1100`, 95% CI `[+0.0003, +0.2342]`) is significant; Recall@1 (`+0.1304`, 95% CI `[-0.0435, +0.3043]`) and Recall@3 (`+0.0870`, 95% CI `[+0.0000, +0.2174]`) are **not significant**.
+- `bm25` vs `vector` and `hybrid` vs `bm25`: **no differences are statistically significant** (all 95% CIs include `0`).
 
-| Strategy | Faithfulness | Answer Relevancy | Citation Accuracy | Correct Abstention |
-|----------|--------------|------------------|-------------------|--------------------|
-| Vector-only | TBD | TBD | TBD | TBD |
-| Hybrid + Reranker | TBD | TBD | TBD | TBD |
+### 10.2 End-to-End Generation Quality (`hybrid_rerank` + Groq `openai/gpt-oss-20b`, TEST `n=23`)
 
-### 10.3 Key Findings
-*(To be written from real results. Suggested structure:)*
-1. Which strategy performed best overall, and by how much over the vector-only baseline.
-2. Which question types favored BM25 vs. vector search.
-3. Optimal chunk size and why.
-4. The latency cost of reranking vs. the precision gain.
-5. Dominant failure modes found in error analysis.
+Author-confirmed grades from `results/e2e_test_grades.json` and `results/e2e_test_answerable.json`:
+- **Overall (`n=23`)**: **19/23** correct (`0.8261`, Wilson 95% CI `[0.6286, 0.9302]`), **3/23** partial (`q003`, `q004`, `q007`), **1/23** wrong (`q026`).
+- **Over-abstention**: **0/23** fallbacks on answerable TEST questions (`0/10` on VAL answerable).
+- **Split by `gold_chunk_in_top5`**:
+  - `gold_chunk_in_top5=True` (`n=20`): **19/20** correct, **1/20** partial, **0/20** wrong.
+  - `gold_chunk_in_top5=False` (`n=3`): **0/3** correct, **2/3** partial, **1/3** wrong — the generator answered substantively on all 3 retrieval misses instead of abstaining.
+
+### 10.3 Abstention Analysis (VAL `n=10` ans / `n=10` unans; TEST `n=23` ans / `n=15` unans)
+
+Thresholds were selected on VAL (`<= 10%` false acceptance on VAL unanswerables) and applied unchanged to TEST (`results/abstention_scores.json`):
+- Score gates cleanly separate `out_of_domain` unanswerables (`0/3` false acceptances on TEST across all 4 modes; ROC AUC `1.0000`), but struggle on `near_domain` unanswerables (`hybrid_rerank`: `4/12` TEST `near_domain` false acceptances at threshold `0.395476`, ROC AUC `0.9275`; `bm25`: `1/12`, ROC AUC `0.9565`; `vector`: `2/12`, ROC AUC `0.8732`).
+- **End-to-end (`hybrid_rerank` + Groq `openai/gpt-oss-20b`)**: Of the 15 TEST unanswerables, 11 were gated out and 3 of the remaining 4 triggered the `"I do not have enough information..."` fallback, leaving **1/15** (`unans_nd_018`, `3/3` repeats) producing a substantive false answer.
+
+### 10.4 Limitations
+- **Single document**: Corpus consists of 1 regulatory PDF (`test_file.pdf`, 174 pages, 172 chunks).
+- **Development-set numbers**: The TEST split was viewed during development and error analysis; reported metrics are development-set numbers, not a blind held-out evaluation.
+- **Small sample sizes**: `n=23` TEST answerables (`n < 5` in `annex_table`, `exact_term`, `multi_clause`, `numeric`), `n=10` VAL answerables, `n=15` TEST unanswerables (`12` near-domain, `3` out-of-domain), `n=10` VAL unanswerables.
+- **Author grading**: End-to-end answer grades were assigned by the author rather than an independent domain expert.
+- **Topic imbalance in unanswerable split**: All 5 `PARTIAL`-overlap topic groups (`CRR/SLR`, `DICGC`, `NBFC`, `SEBI`, `NPA`) landed in the TEST split (`0` in VAL).
+- **Generator & rate limits**: Uses Groq `openai/gpt-oss-20b` on a free tier (`8,000` tokens/min); Gemini was dropped due to Free Tier daily quota limits (`20` requests/day).
+- **CPU rerank latency**: Cross-encoder latency (`~7–17 s/query` on CPU) was not measured under isolated, unloaded conditions.
+- **No UI**: `app/streamlit_app.py` and `src/regrag/api/main.py` are not implemented.
 
 ---
 
@@ -417,7 +432,9 @@ retrieval:
 reranker:
   model: BAAI/bge-reranker-base
 generation:
-  provider: anthropic        # or openai | ollama
+  provider: groq             # openai | anthropic | ollama | gemini | groq (Gemini dropped due to Free Tier quota limits)
+  model: openai/gpt-oss-20b
+  base_url: https://api.groq.com/openai/v1
   temperature: 0.1
 abstention:
   enabled: true
