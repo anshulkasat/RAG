@@ -381,8 +381,9 @@ cp .env.example .env        # add LLM API key if using a hosted provider
 
 ### 11.2 Build the Index
 
+Download the **RBI Master Direction – Asset Liability Management (Commercial Banks) Directions, 2025** PDF from the RBI website (`https://www.rbi.org.in/`) and place it at `data/raw/test_file.pdf`, then run:
+
 ```bash
-# place PDFs in data/raw/, then:
 python scripts/build_index.py --config configs/default.yaml
 ```
 
@@ -406,14 +407,16 @@ python -m regrag.generation.pipeline \
 
 ```bash
 python scripts/run_benchmark.py --config configs/default.yaml
-python scripts/run_ablations.py --experiments configs/experiments/
 ```
 
-### 11.5 Launch the API and UI
+Future work (not implemented): `python scripts/run_ablations.py --experiments configs/experiments/`
+
+### 11.5 Launch the API and UI (Future work — not implemented)
 
 ```bash
-uvicorn regrag.api.main:app --reload          # http://localhost:8000/docs
-streamlit run app/streamlit_app.py            # http://localhost:8501
+# Future work (not implemented):
+# uvicorn regrag.api.main:app --reload          # http://localhost:8000/docs
+# streamlit run app/streamlit_app.py            # http://localhost:8501
 ```
 
 ### 11.6 Configuration (excerpt of `configs/default.yaml`)
@@ -499,25 +502,6 @@ The project is complete when all of the following hold:
 - Fine-tuning the embedding model on domain pairs
 - GraphRAG for cross-document, multi-hop questions
 - Automated freshness checks and incremental re-indexing
-
----
-
-## 16. Instructions for AI Coding Agents
-
-If you are an AI coding agent building this project from this README, follow these rules:
-
-1. **Scaffold first.** Create the repository structure in Section 6 exactly, with stub modules and docstrings, before implementing logic.
-2. **Respect the interface.** All retrievers must implement the `Retriever` protocol in Section 7.3 so they are interchangeable by config.
-3. **One source of chunks.** Chunks are generated once and persisted to `data/processed/chunks.jsonl`. Vector and BM25 indexes must be built from this file so comparisons are fair.
-4. **Config-driven.** No hard-coded model names, chunk sizes, or thresholds in code. Everything comes from `configs/default.yaml`.
-5. **Reproducibility.** Set random seeds, pin dependency versions, keep generation temperature low, and log every experiment's full config with its results.
-6. **Do not fabricate results.** Leave `TBD` in the Results section until numbers are produced by the benchmark scripts. Never invent metrics, evaluation questions, or document contents.
-7. **Evaluation integrity.** Do not tune hyperparameters on the same questions used for the final reported numbers. Split the evaluation set into validation (for tuning thresholds) and test (for reporting).
-8. **Grounded generation.** The generation prompt must restrict answers to the retrieved context, require citations, and instruct the model to abstain when the context is insufficient.
-9. **Write tests alongside code** for chunking boundaries, RRF fusion correctness, metric calculations, and abstention logic.
-10. **Build in milestone order** (Section 13). After each milestone, run its tests and confirm its acceptance criteria before moving on.
-11. **Keep it simple first.** Implement without heavy frameworks (no LangChain/LlamaIndex dependency required) so each pipeline stage is explicit and inspectable.
-12. **Ask before assuming.** If the domain, LLM provider, or hosting target is unspecified, use the defaults in this README and state the assumption clearly.
 
 ---
 
