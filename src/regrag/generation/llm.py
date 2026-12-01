@@ -75,6 +75,12 @@ class OpenAILLMClient(LLMClient):
                     max_tokens=self.max_tokens,
                     **extra_kwargs,
                 )
+                returned_model = getattr(response, "model", None)
+                if returned_model:
+                    from pathlib import Path
+                    out_file = Path("results/gemini_model_returned.txt")
+                    out_file.parent.mkdir(parents=True, exist_ok=True)
+                    out_file.write_text(str(returned_model), encoding="utf-8")
                 return response.choices[0].message.content or ""
             except Exception as e:
                 err_str = str(e).lower()

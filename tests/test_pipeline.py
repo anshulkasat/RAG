@@ -120,3 +120,38 @@ def test_inline_pages_equal_sources_pages():
     assert citations[0].page == 10
     assert citations[1].page == 25
 
+
+def test_run_manifest_contains_gemini_fields():
+    import json
+    from pathlib import Path
+    manifest_path = Path("results/run_manifest.json")
+    assert manifest_path.exists(), "results/run_manifest.json must exist"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for key in ("gemini_model_requested", "reasoning_effort", "base_url", "gemini_model_returned"):
+        assert key in data, f"Missing key '{key}' in run_manifest.json"
+
+
+def test_gemini_response_populates_gemini_model_returned(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from pathlib import Path
+    from regrag.generation.llm import OpenAILLMClient
+
+    monkeypatch.chdir(tmp_path)
+    client = OpenAILLMClient(api_key="test-key", model="gemini-3.5-flash")
+
+    mock_resp = SimpleNamespace(
+        model="gemini-3.5-flash",
+        choices=[SimpleNamespace(message=SimpleNamespace(content="Mocked answer"))],
+    )
+    client._client = SimpleNamespace(
+        chat=SimpleNamespace(
+            completions=SimpleNamespace(create=lambda **kwargs: mock_resp)
+        )
+    )
+
+    out = client.generate("Hello")
+    assert out == "Mocked answer"
+    returned_file = Path("results/gemini_model_returned.txt")
+    assert returned_file.exists()
+    assert returned_file.read_text(encoding="utf-8").strip() == "gemini-3.5-flash"
+
