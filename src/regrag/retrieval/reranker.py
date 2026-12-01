@@ -72,11 +72,10 @@ class RerankRetriever:
         latency_ms = round((time.time() - t0) * 1000, 2)
         logger.info(f"Reranked {len(pairs)} pairs in {latency_ms}ms")
 
-        # 3. Apply sigmoid normalization to raw logits to map to [0, 1]
+        # 3. CrossEncoder.predict() already applies Sigmoid() internally; use scores directly
         scored_candidates = []
         for c, raw_score in zip(candidates, raw_scores):
-            norm_score = sigmoid(float(raw_score))
-            scored_candidates.append((c, norm_score))
+            scored_candidates.append((c, float(raw_score)))
 
         # 4. Sort descending by rerank score
         scored_candidates.sort(key=lambda item: item[1], reverse=True)

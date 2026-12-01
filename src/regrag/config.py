@@ -33,8 +33,9 @@ class RerankerConfig(BaseModel):
 
 
 class GenerationConfig(BaseModel):
-    provider: str = "openai"  # openai | anthropic | ollama | gemini
+    provider: str = "openai"  # openai | anthropic | ollama | gemini | groq
     model: str = "gpt-4o-mini"
+    base_url: Optional[str] = None
     temperature: float = 0.1
     max_tokens: int = 1024
     reasoning_effort: Optional[str] = "low"
@@ -76,6 +77,7 @@ class AppConfig(BaseSettings):
 
     # Secrets and environment overrides from .env
     gemini_api_key: Optional[str] = None
+    groq_api_key: Optional[str] = None
     openai_api_key: Optional[str] = None
     anthropic_api_key: Optional[str] = None
     llm_provider: Optional[str] = None

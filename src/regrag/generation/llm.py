@@ -78,9 +78,10 @@ class OpenAILLMClient(LLMClient):
                 returned_model = getattr(response, "model", None)
                 if returned_model:
                     from pathlib import Path
-                    out_file = Path("results/gemini_model_returned.txt")
-                    out_file.parent.mkdir(parents=True, exist_ok=True)
-                    out_file.write_text(str(returned_model), encoding="utf-8")
+                    for fname in ("results/gemini_model_returned.txt", "results/model_returned.txt"):
+                        out_file = Path(fname)
+                        out_file.parent.mkdir(parents=True, exist_ok=True)
+                        out_file.write_text(str(returned_model), encoding="utf-8")
                 return response.choices[0].message.content or ""
             except Exception as e:
                 err_str = str(e).lower()
@@ -150,6 +151,15 @@ def get_llm_client(provider: Optional[str] = None) -> LLMClient:
         api_key = config.gemini_api_key or os.getenv("GEMINI_API_KEY")
         base_url = config.llm_base_url or os.getenv("LLM_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta/openai/"
         model = config.generation.model or os.getenv("LLM_MODEL") or "gemini-1.5-flash"
+        return OpenAILLMClient(
+            api_key=api_key,
+            base_url=base_url,
+            model=model,
+        )
+    elif chosen_provider == "groq":
+        api_key = config.groq_api_key or os.getenv("GROQ_API_KEY")
+        base_url = config.generation.base_url or "https://api.groq.com/openai/v1"
+        model = config.generation.model or os.getenv("LLM_MODEL")
         return OpenAILLMClient(
             api_key=api_key,
             base_url=base_url,

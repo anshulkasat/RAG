@@ -98,3 +98,35 @@ def test_multi_clause_coverage_helper():
     covered = get_relevant_clauses_covered(chunks, gold)
     # Chunks cover 6, 7 (from chunk 1) and 13 (from chunk 2). Clause 10 is missing.
     assert covered == {6, 7, 13}
+
+
+def test_clause_4_page_overlap_required_for_body_hit():
+    """Body chunk must match BOTH clause range AND page overlap.
+    
+    Clause 4 spans multiple chunks/pages:
+    - Chunk 1 ('Business Day' etc.): clause_start=4, clause_end=4, page_start=6, page_end=7
+    - Chunk 2 ('Unencumbered' etc.): clause_start=4, clause_end=4, page_start=8, page_end=8
+    For the 'unencumbered' question (gold clause=4, gold page=8):
+    - Chunk 1 must NOT be a hit (page_end=7 < 8)
+    - Chunk 2 MUST be a hit (page_start=8 <= 8 <= page_end=8)
+    """
+    business_day_chunk = {
+        "doc_id": "test_file",
+        "clause_start": 4,
+        "clause_end": 4,
+        "chunk_type": "body",
+        "page_start": 6,
+        "page_end": 7,
+    }
+    unencumbered_chunk = {
+        "doc_id": "test_file",
+        "clause_start": 4,
+        "clause_end": 4,
+        "chunk_type": "body",
+        "page_start": 8,
+        "page_end": 8,
+    }
+    gold_unencumbered = {"doc_id": "test_file", "clauses": [4], "pages": [8], "annex": False}
+
+    assert is_chunk_relevant(business_day_chunk, gold_unencumbered) is False
+    assert is_chunk_relevant(unencumbered_chunk, gold_unencumbered) is True

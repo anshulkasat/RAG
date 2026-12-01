@@ -25,26 +25,36 @@ def main() -> None:
         git_commit = None
 
     config = get_config()
-    base_url = (
-        "https://generativelanguage.googleapis.com/v1beta/openai/"
-        if config.generation.provider.lower() == "gemini"
-        else None
-    )
+    provider = config.generation.provider.lower()
+    if provider == "gemini":
+        base_url = config.generation.base_url or "https://generativelanguage.googleapis.com/v1beta/openai/"
+    elif provider == "groq":
+        base_url = config.generation.base_url or "https://api.groq.com/openai/v1"
+    else:
+        base_url = config.generation.base_url
 
-    returned_model_file = Path("results/gemini_model_returned.txt")
-    gemini_model_returned = (
-        returned_model_file.read_text(encoding="utf-8").strip()
-        if returned_model_file.exists() and returned_model_file.read_text(encoding="utf-8").strip()
-        else None
-    )
+    returned_model_file = Path("results/model_returned.txt")
+    if not returned_model_file.exists():
+        returned_model_file = Path("results/gemini_model_returned.txt")
+
+    if returned_model_file.exists() and returned_model_file.read_text(encoding="utf-8").strip():
+        model_returned = returned_model_file.read_text(encoding="utf-8").strip()
+        model_returned_at = datetime.fromtimestamp(
+            returned_model_file.stat().st_mtime, tz=timezone.utc
+        ).isoformat()
+    else:
+        model_returned = None
+        model_returned_at = None
 
     manifest = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
-        "gemini_model_requested": config.generation.model,
+        "provider": provider,
+        "model_requested": config.generation.model,
         "reasoning_effort": config.generation.reasoning_effort,
         "base_url": base_url,
-        "gemini_model_returned": gemini_model_returned,
+        "model_returned": model_returned,
+        "model_returned_at": model_returned_at,
         "files": {
             "data/eval/questions.jsonl": sha256_file("data/eval/questions.jsonl"),
             "data/processed/chunks.jsonl": sha256_file("data/processed/chunks.jsonl"),

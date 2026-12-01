@@ -100,3 +100,16 @@ def test_evaluate_retrieval_run_structure():
     assert "mrr" in res["overall"]
     assert "ndcg@1" in res["overall"]
     assert res["overall"]["latency_p50_ms"] == 15.0
+
+
+def test_ndcg_never_exceeds_one_with_multiple_relevant_chunks():
+    """Verify nDCG@10 <= 1.0 when multiple relevant chunks appear in top 10."""
+    # Suppose 5 relevant chunks exist in the index, and 4 of them are in top 10
+    hits = [True, False, True, True, False, False, True, False, False, False]
+    ndcg = compute_ndcg_at_k(hits, total_relevant=5, k=10)
+    assert 0.0 < ndcg <= 1.0
+
+    # Suppose 15 relevant chunks exist in the index, and all top 10 are hits (capped at k=10)
+    all_hits = [True] * 10
+    ndcg_perfect = compute_ndcg_at_k(all_hits, total_relevant=15, k=10)
+    assert pytest.approx(ndcg_perfect, 1e-6) == 1.0

@@ -78,6 +78,15 @@ def run_retrieval_benchmark(
     # Initialize retriever
     retriever = get_retriever(mode)
 
+    # Load all chunk metadata from chunks.jsonl to compute exact total_relevant per question for nDCG
+    all_chunk_metas: List[Dict[str, Any]] = []
+    chunks_path = Path(config.paths.chunks_file)
+    if chunks_path.exists():
+        with open(chunks_path, "r", encoding="utf-8") as cf:
+            for line in cf:
+                if line.strip():
+                    all_chunk_metas.append(json.loads(line))
+
     per_question_results: List[Dict[str, Any]] = []
     per_question_inspection: List[Dict[str, Any]] = []
 
@@ -109,11 +118,12 @@ def run_retrieval_benchmark(
             for cutoff in (1, 3, 5, 10):
                 all_clauses_cov[cutoff] = compute_all_clauses_covered_at_k(chunk_metas, gold_first, cutoff)
 
+        total_rel = sum(1 for cm in all_chunk_metas if is_chunk_relevant_to_question(cm, q)) if all_chunk_metas else len(q.get("gold", [1]))
         per_question_results.append({
             "id": q["id"],
             "question_type": q.get("question_type", "unknown"),
             "hits": hits,
-            "total_relevant": len(q.get("gold", [1])),
+            "total_relevant": max(1, total_rel),
             "all_clauses_covered_at_k": all_clauses_cov,
             "latency_ms": lat_ms,
             "top_score": float(retrieved[0].score) if retrieved else 0.0,

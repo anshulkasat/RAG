@@ -14,7 +14,9 @@ def is_chunk_relevant(chunk_meta: Dict[str, Any], gold_entry: Dict[str, Any]) ->
     3. Body condition:
        If chunk_meta.get('chunk_type') == 'body' and not gold_entry.get('annex'):
            Relevant if [clause_start, clause_end] contains any gold clause
-           (i.e., clause_start <= g_cl <= clause_end).
+           (i.e., clause_start <= g_cl <= clause_end) AND
+           [page_start, page_end] overlaps any gold page
+           (i.e., page_start <= g_p <= page_end).
     """
     chunk_doc = str(chunk_meta.get("doc_id", "")).strip()
     gold_doc = str(gold_entry.get("doc_id", "")).strip()
@@ -39,10 +41,16 @@ def is_chunk_relevant(chunk_meta: Dict[str, Any], gold_entry: Dict[str, Any]) ->
         gold_clauses = gold_entry.get("clauses", [])
         if c_cl_start is None or c_cl_end is None:
             return False
-        for cl in gold_clauses:
-            if c_cl_start <= cl <= c_cl_end:
-                return True
-        return False
+        clause_match = any(c_cl_start <= cl <= c_cl_end for cl in gold_clauses)
+        if not clause_match:
+            return False
+
+        c_p_start = chunk_meta.get("page_start")
+        c_p_end = chunk_meta.get("page_end", c_p_start)
+        gold_pages = gold_entry.get("pages", [])
+        if c_p_start is None or c_p_end is None:
+            return False
+        return any(c_p_start <= p <= c_p_end for p in gold_pages)
 
 
 def is_chunk_relevant_to_question(chunk_meta: Dict[str, Any], question_dict: Dict[str, Any]) -> bool:

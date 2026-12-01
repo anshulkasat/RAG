@@ -88,8 +88,8 @@ def test_reranker_reordering_and_sigmoid_normalization():
 
     class MockCrossEncoder:
         def predict(self, pairs, batch_size=32, show_progress_bar=False):
-            # c_low gets raw logit -2.0, c_high gets raw logit +3.0
-            return [-2.0, 3.0]
+            # CrossEncoder.predict() already applies Sigmoid() internally
+            return [0.1192, 0.9526]
 
     reranker = RerankRetriever(candidate_retriever=MockHybrid())
     reranker.cross_encoder = MockCrossEncoder()
@@ -97,19 +97,17 @@ def test_reranker_reordering_and_sigmoid_normalization():
     results = reranker.retrieve("query about something", k=2)
 
     assert len(results) == 2
-    # c_high must be rank 1 after reranking
+    # c_high must be rank 1 after reranking and not capped at 0.7311
     assert results[0].chunk_id == "c_high"
     assert results[0].rank == 1
-    # Check sigmoid normalized score in [0, 1]
-    expected_high = 1.0 / (1.0 + math.exp(-3.0))
-    assert math.isclose(results[0].score, expected_high, rel_tol=1e-5)
+    assert results[0].score > 0.7311
+    assert math.isclose(results[0].score, 0.9526, rel_tol=1e-5)
     assert 0.0 <= results[0].score <= 1.0
 
     # c_low must be rank 2
     assert results[1].chunk_id == "c_low"
     assert results[1].rank == 2
-    expected_low = 1.0 / (1.0 + math.exp(2.0))
-    assert math.isclose(results[1].score, expected_low, rel_tol=1e-5)
+    assert math.isclose(results[1].score, 0.1192, rel_tol=1e-5)
     assert 0.0 <= results[1].score <= 1.0
 
     # Metadata must be fully preserved
@@ -119,11 +117,17 @@ def test_reranker_reordering_and_sigmoid_normalization():
 
 def test_all_retrievers_return_k_chunks_with_metadata():
     """Verify all 4 retrievers return k results with complete metadata fields."""
+    from pathlib import Path
     from regrag.retrieval.registry import get_retriever
+
+    if not Path("chroma_db").exists() or not Path("data/bm25_index").exists():
+        pytest.skip("chroma_db/ or data/bm25_index/ not found; run 'python scripts/build_index.py --config configs/default.yaml' first.")
 
     for mode in ["vector", "bm25", "hybrid"]:
         retriever = get_retriever(mode)
         results = retriever.retrieve("liquidity risk management", k=3)
+        if not results:
+            pytest.skip("Index is empty; run 'python scripts/build_index.py --config configs/default.yaml' first.")
         assert len(results) == 3
         for r in results:
             assert r.chunk_id

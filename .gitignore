@@ -33,6 +33,7 @@ env/
 
 # Environment variables
 .env
+*.env
 
 # Chroma vector database folder
 chroma_db/
