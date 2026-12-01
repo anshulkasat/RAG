@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "excluded_ids": [],
+  "counts": {
+    "val": {
+      "near_domain": 8,
+      "out_of_domain": 2,
+      "total": 10
+    },
+    "test": {
+      "near_domain": 12,
+      "out_of_domain": 3,
+      "total": 15
+    }
+  },
+  "splits": {
+    "unans_nd_001": "test",
+    "unans_nd_002": "test",
+    "unans_nd_003": "test",
+    "unans_nd_004": "val",
+    "unans_nd_005": "test",
+    "unans_nd_006": "test",
+    "unans_nd_007": "test",
+    "unans_nd_008": "test",
+    "unans_nd_009": "val",
+    "unans_nd_010": "test",
+    "unans_nd_011": "val",
+    "unans_nd_012": "val",
+    "unans_nd_013": "val",
+    "unans_nd_014": "val",
+    "unans_nd_015": "test",
+    "unans_nd_016": "test",
+    "unans_nd_017": "val",
+    "unans_nd_018": "test",
+    "unans_nd_019": "val",
+    "unans_nd_020": "test",
+    "unans_ood_001": "test",
+    "unans_ood_002": "test",
+    "unans_ood_003": "test",
+    "unans_ood_004": "val",
+    "unans_ood_005": "val"
+  }
+}
