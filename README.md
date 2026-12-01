@@ -337,8 +337,8 @@ All metrics below are computed on the `test` split (`n=23` answerable questions)
 
 **Paired Bootstrap Findings (10,000 resamples, `seed=42`, TEST `n=23`):**
 - `hybrid_rerank` vs `vector`: **statistically significant** gains on Recall@1 (`+0.3478`, 95% CI `[+0.1304, +0.5652]`) and MRR (`+0.2711`, 95% CI `[+0.0936, +0.4493]`); Recall@3 (`+0.2174`, 95% CI `[+0.0000, +0.4348]`) is borderline/not significant.
-- `hybrid_rerank` vs `bm25`: MRR gain (`+0.1100`, 95% CI `[+0.0003, +0.2342]`) is significant; Recall@1 (`+0.1304`, 95% CI `[-0.0435, +0.3043]`) and Recall@3 (`+0.0870`, 95% CI `[+0.0000, +0.2174]`) are **not significant**.
-- `bm25` vs `vector` and `hybrid` vs `bm25`: **no differences are statistically significant** (all 95% CIs include `0`).
+- `hybrid_rerank` vs `bm25`: the MRR gain (`+0.1100`, 95% CI `[+0.0003, +0.2342]`) is borderline because its lower bound is effectively zero, and Recall@1 (`+0.1304`, 95% CI `[-0.0435, +0.3043]`) and Recall@3 (`+0.0870`, 95% CI `[+0.0000, +0.2174]`) intervals include or touch zero, so the advantage over BM25 is not established at `n=23`.
+- `bm25` vs `vector` and `hybrid` vs `bm25`: no difference is clearly significant (for `bm25` vs `vector`, the Recall@1 interval's lower bound is `+0.0000` and the MRR interval includes zero).
 
 ### 10.2 End-to-End Generation Quality (`hybrid_rerank` + Groq `openai/gpt-oss-20b`, TEST `n=23`)
 
@@ -352,7 +352,7 @@ Author-confirmed grades from `results/e2e_test_grades.json` and `results/e2e_tes
 ### 10.3 Abstention Analysis (VAL `n=10` ans / `n=10` unans; TEST `n=23` ans / `n=15` unans)
 
 Thresholds were selected on VAL (`<= 10%` false acceptance on VAL unanswerables) and applied unchanged to TEST (`results/abstention_scores.json`):
-- Score gates cleanly separate `out_of_domain` unanswerables (`0/3` false acceptances on TEST across all 4 modes; ROC AUC `1.0000`), but struggle on `near_domain` unanswerables (`hybrid_rerank`: `4/12` TEST `near_domain` false acceptances at threshold `0.395476`, ROC AUC `0.9275`; `bm25`: `1/12`, ROC AUC `0.9565`; `vector`: `2/12`, ROC AUC `0.8732`).
+- Score gates cleanly separate `out_of_domain` unanswerables (`0/3` false acceptances on TEST across all 4 modes; ROC AUC `1.0000`), but struggle on `near_domain` unanswerables (`hybrid_rerank`: `4/12` TEST `near_domain` false acceptances at threshold `0.395476`, ROC AUC `0.9275`; `bm25`: `1/12`, ROC AUC `0.9565`; `vector`: `2/12`, ROC AUC `0.8732`). Out-of-domain results (`0/3` false acceptances, AUC `1.0`) rest on `n=3` and are not meaningful; near-domain AUC confidence intervals overlap across `vector`, `bm25`, and `hybrid_rerank`, so their ordering is not established.
 - **End-to-end (`hybrid_rerank` + Groq `openai/gpt-oss-20b`)**: Of the 15 TEST unanswerables, 11 were gated out and 3 of the remaining 4 triggered the `"I do not have enough information..."` fallback, leaving **1/15** (`unans_nd_018`, `3/3` repeats) producing a substantive false answer.
 
 ### 10.4 Limitations
