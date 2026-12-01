@@ -505,9 +505,8 @@ The project is complete when all of the following hold:
 
 ---
 
-## License
 
-MIT (or your preferred license).
+
 
 ## Acknowledgments
 
