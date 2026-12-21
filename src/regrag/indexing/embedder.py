@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import os
-# Ensure offline mode uses cached models without waiting for network timeouts
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+# Allow offline mode only when explicitly configured via environment variables.
 
 from typing import List, Sequence
 from sentence_transformers import SentenceTransformer

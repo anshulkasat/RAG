@@ -6,9 +6,7 @@ import os
 import time
 from typing import List, Optional
 
-# Set offline flags before importing huggingface/transformers
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
+# Allow offline mode only when explicitly configured via environment variables.
 
 from sentence_transformers import CrossEncoder
 
